@@ -1,0 +1,7 @@
+*.out
+*.test
+*.prof
+*.exe
+.DS_Store
+.vscode/
+.idea/

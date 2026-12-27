@@ -1,0 +1,37 @@
+Date: 2026-12-28
+Go: go version go1.27.5 linux/amd64
+OS/Arch: linux/amd64
+CPU: 12th Gen Intel(R) Core(TM) i7-12650HX
+Logical CPUs: 20
+
+$ go test -run=^$ -bench=. -benchmem -count=3 ./...
+goos: linux
+goarch: amd64
+pkg: workerpool
+cpu: 12th Gen Intel(R) Core(TM) i7-12650HX
+BenchmarkRun/Unbuffered-20                  9693            115317 ns/op          17.76 MB/s         652 B/op         13 allocs/op
+BenchmarkRun/Unbuffered-20                 10000            111929 ns/op          18.30 MB/s         647 B/op         13 allocs/op
+BenchmarkRun/Unbuffered-20                 10000            102139 ns/op          20.05 MB/s         643 B/op         13 allocs/op
+BenchmarkRun/Buffered-20                   30824             40448 ns/op          50.63 MB/s        2962 B/op         14 allocs/op
+BenchmarkRun/Buffered-20                   29224             38394 ns/op          53.34 MB/s        2962 B/op         14 allocs/op
+BenchmarkRun/Buffered-20                   30459             39752 ns/op          51.52 MB/s        2961 B/op         14 allocs/op
+BenchmarkRun/BufferedJobs-20               15474             75784 ns/op          27.02 MB/s        1169 B/op         13 allocs/op
+BenchmarkRun/BufferedJobs-20               15554             75358 ns/op          27.18 MB/s        1169 B/op         13 allocs/op
+BenchmarkRun/BufferedJobs-20               15644             76301 ns/op          26.84 MB/s        1170 B/op         13 allocs/op
+BenchmarkRun/BufferedResults-20            15324             83166 ns/op          24.63 MB/s        2435 B/op         14 allocs/op
+BenchmarkRun/BufferedResults-20            15402             73490 ns/op          27.87 MB/s        2434 B/op         14 allocs/op
+BenchmarkRun/BufferedResults-20            16144             78555 ns/op          26.07 MB/s        2434 B/op         14 allocs/op
+BenchmarkPool/workers_1-20                 31758             33494 ns/op            2696 B/op          8 allocs/op
+BenchmarkPool/workers_1-20                 34652             34067 ns/op            2696 B/op          8 allocs/op
+BenchmarkPool/workers_1-20                 36268             32782 ns/op            2696 B/op          8 allocs/op
+BenchmarkPool/workers_4-20                 30146             38268 ns/op            2962 B/op         14 allocs/op
+BenchmarkPool/workers_4-20                 32079             37581 ns/op            2962 B/op         14 allocs/op
+BenchmarkPool/workers_4-20                 30928             38260 ns/op            2961 B/op         14 allocs/op
+BenchmarkPool/workers_8-20                 26838             47002 ns/op            3317 B/op         22 allocs/op
+BenchmarkPool/workers_8-20                 25676             46380 ns/op            3316 B/op         22 allocs/op
+BenchmarkPool/workers_8-20                 26650             44173 ns/op            3316 B/op         22 allocs/op
+BenchmarkPool/workers_16-20                22575             53335 ns/op            4026 B/op         38 allocs/op
+BenchmarkPool/workers_16-20                22095             53720 ns/op            4025 B/op         38 allocs/op
+BenchmarkPool/workers_16-20                22354             53757 ns/op            4028 B/op         38 allocs/op
+PASS
+ok      workerpool      39.457s

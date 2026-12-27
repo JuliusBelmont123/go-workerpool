@@ -1,0 +1,150 @@
+Date: 2026-12-28
+Go: go version go1.27.5 linux/amd64
+OS/Arch: linux/amd64
+CPU: 12th Gen Intel(R) Core(TM) i7-12650HX
+Logical CPUs: 20
+
+$ go vet ./...
+(no output)
+
+$ go test -v -race -count=5 -timeout 30s ./...
+=== RUN   TestRun
+    pool_test.go:79: processed 200 jobs
+    pool_test.go:80: Peak concurrency was 5
+--- PASS: TestRun (0.83s)
+=== RUN   TestRunCancellation
+    pool_test.go:117: 1 results taken
+    pool_test.go:122: results channel closed successfully
+--- PASS: TestRunCancellation (2.00s)
+=== RUN   TestPoolStress
+=== RUN   TestPoolStress/workers_1
+    pool_test.go:194: workers=1 jobs=10000 peak=1
+=== RUN   TestPoolStress/workers_4
+    pool_test.go:194: workers=4 jobs=10000 peak=4
+=== RUN   TestPoolStress/workers_16
+    pool_test.go:194: workers=16 jobs=10000 peak=16
+=== RUN   TestPoolStress/workers_64
+    pool_test.go:194: workers=64 jobs=10000 peak=13
+--- PASS: TestPoolStress (0.05s)
+    --- PASS: TestPoolStress/workers_1 (0.01s)
+    --- PASS: TestPoolStress/workers_4 (0.01s)
+    --- PASS: TestPoolStress/workers_16 (0.01s)
+    --- PASS: TestPoolStress/workers_64 (0.02s)
+=== RUN   TestPoolMultipleProducers
+--- PASS: TestPoolMultipleProducers (0.01s)
+=== RUN   TestPoolStressCancellation
+--- PASS: TestPoolStressCancellation (0.01s)
+=== RUN   TestRun
+    pool_test.go:79: processed 200 jobs
+    pool_test.go:80: Peak concurrency was 5
+--- PASS: TestRun (0.83s)
+=== RUN   TestRunCancellation
+    pool_test.go:117: 3 results taken
+    pool_test.go:122: results channel closed successfully
+--- PASS: TestRunCancellation (2.00s)
+=== RUN   TestPoolStress
+=== RUN   TestPoolStress/workers_1
+    pool_test.go:194: workers=1 jobs=10000 peak=1
+=== RUN   TestPoolStress/workers_4
+    pool_test.go:194: workers=4 jobs=10000 peak=4
+=== RUN   TestPoolStress/workers_16
+    pool_test.go:194: workers=16 jobs=10000 peak=11
+=== RUN   TestPoolStress/workers_64
+    pool_test.go:194: workers=64 jobs=10000 peak=26
+--- PASS: TestPoolStress (0.06s)
+    --- PASS: TestPoolStress/workers_1 (0.02s)
+    --- PASS: TestPoolStress/workers_4 (0.01s)
+    --- PASS: TestPoolStress/workers_16 (0.02s)
+    --- PASS: TestPoolStress/workers_64 (0.02s)
+=== RUN   TestPoolMultipleProducers
+--- PASS: TestPoolMultipleProducers (0.02s)
+=== RUN   TestPoolStressCancellation
+--- PASS: TestPoolStressCancellation (0.01s)
+=== RUN   TestRun
+    pool_test.go:79: processed 200 jobs
+    pool_test.go:80: Peak concurrency was 5
+--- PASS: TestRun (0.83s)
+=== RUN   TestRunCancellation
+    pool_test.go:117: 0 results taken
+    pool_test.go:122: results channel closed successfully
+--- PASS: TestRunCancellation (2.00s)
+=== RUN   TestPoolStress
+=== RUN   TestPoolStress/workers_1
+    pool_test.go:194: workers=1 jobs=10000 peak=1
+=== RUN   TestPoolStress/workers_4
+    pool_test.go:194: workers=4 jobs=10000 peak=4
+=== RUN   TestPoolStress/workers_16
+    pool_test.go:194: workers=16 jobs=10000 peak=16
+=== RUN   TestPoolStress/workers_64
+    pool_test.go:194: workers=64 jobs=10000 peak=15
+--- PASS: TestPoolStress (0.04s)
+    --- PASS: TestPoolStress/workers_1 (0.01s)
+    --- PASS: TestPoolStress/workers_4 (0.01s)
+    --- PASS: TestPoolStress/workers_16 (0.01s)
+    --- PASS: TestPoolStress/workers_64 (0.01s)
+=== RUN   TestPoolMultipleProducers
+--- PASS: TestPoolMultipleProducers (0.01s)
+=== RUN   TestPoolStressCancellation
+--- PASS: TestPoolStressCancellation (0.01s)
+=== RUN   TestRun
+    pool_test.go:79: processed 200 jobs
+    pool_test.go:80: Peak concurrency was 5
+--- PASS: TestRun (0.82s)
+=== RUN   TestRunCancellation
+    pool_test.go:117: 3 results taken
+    pool_test.go:122: results channel closed successfully
+--- PASS: TestRunCancellation (2.00s)
+=== RUN   TestPoolStress
+=== RUN   TestPoolStress/workers_1
+    pool_test.go:194: workers=1 jobs=10000 peak=1
+=== RUN   TestPoolStress/workers_4
+    pool_test.go:194: workers=4 jobs=10000 peak=4
+=== RUN   TestPoolStress/workers_16
+    pool_test.go:194: workers=16 jobs=10000 peak=15
+=== RUN   TestPoolStress/workers_64
+    pool_test.go:194: workers=64 jobs=10000 peak=20
+--- PASS: TestPoolStress (0.06s)
+    --- PASS: TestPoolStress/workers_1 (0.01s)
+    --- PASS: TestPoolStress/workers_4 (0.01s)
+    --- PASS: TestPoolStress/workers_16 (0.02s)
+    --- PASS: TestPoolStress/workers_64 (0.02s)
+=== RUN   TestPoolMultipleProducers
+--- PASS: TestPoolMultipleProducers (0.02s)
+=== RUN   TestPoolStressCancellation
+--- PASS: TestPoolStressCancellation (0.01s)
+=== RUN   TestRun
+    pool_test.go:79: processed 200 jobs
+    pool_test.go:80: Peak concurrency was 5
+--- PASS: TestRun (0.82s)
+=== RUN   TestRunCancellation
+    pool_test.go:117: 2 results taken
+    pool_test.go:122: results channel closed successfully
+--- PASS: TestRunCancellation (2.00s)
+=== RUN   TestPoolStress
+=== RUN   TestPoolStress/workers_1
+    pool_test.go:194: workers=1 jobs=10000 peak=1
+=== RUN   TestPoolStress/workers_4
+    pool_test.go:194: workers=4 jobs=10000 peak=4
+=== RUN   TestPoolStress/workers_16
+    pool_test.go:194: workers=16 jobs=10000 peak=13
+=== RUN   TestPoolStress/workers_64
+    pool_test.go:194: workers=64 jobs=10000 peak=13
+--- PASS: TestPoolStress (0.05s)
+    --- PASS: TestPoolStress/workers_1 (0.01s)
+    --- PASS: TestPoolStress/workers_4 (0.01s)
+    --- PASS: TestPoolStress/workers_16 (0.02s)
+    --- PASS: TestPoolStress/workers_64 (0.01s)
+=== RUN   TestPoolMultipleProducers
+--- PASS: TestPoolMultipleProducers (0.01s)
+=== RUN   TestPoolStressCancellation
+--- PASS: TestPoolStressCancellation (0.01s)
+PASS
+ok      workerpool      15.531s
+
+$ go test -coverprofile=coverage.out ./...
+ok      workerpool      2.847s  coverage: 42.5% of statements
+
+$ go tool cover -func=coverage.out
+workerpool/pool.go:17:  Run             94.4%
+workerpool/pool.go:62:  main            0.0%
+total:                  (statements)    42.5%
